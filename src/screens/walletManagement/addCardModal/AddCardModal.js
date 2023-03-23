@@ -8,10 +8,35 @@ import {
   Dimensions,
 } from "react-native";
 import { AntDesign } from "@expo/vector-icons";
-import { months } from "./AddCardModal.utils";
-import DropDown from "../../../components/DropDown/DropDown";
+import { firebase } from "../../../../Firebase/firebaseConfig";
+import { useState } from "react";
 
-const AddCardModal = ({ isOpen, onClose }) => {
+const AddCardModal = ({ isOpen, onClose, getData, setIsLoading }) => {
+  const [cardNumber, setCardNumber] = useState("");
+  const [expiryMonth, setExpiryMonth] = useState("");
+  const [expiryYear, setExpiryYear] = useState("");
+  const [cvn, setCVN] = useState("");
+  const saveWallet = async () => {
+    setIsLoading(true);
+    const db = firebase.firestore().collection("CardWallet");
+    const cardToSave = {
+      id: new Date(),
+      cardType: "debit",
+      cardNumber: cardNumber,
+      expiryMonth: expiryMonth,
+      expiryYear: expiryYear,
+      cvn: cvn,
+    };
+    onClose();
+    await db
+      .add(cardToSave)
+      .then(() => {
+        getData();
+        setIsLoading(false);
+      })
+      .catch((err) => console.log(err));
+  };
+
   return (
     <Modal
       animationType="slide"
@@ -32,14 +57,14 @@ const AddCardModal = ({ isOpen, onClose }) => {
             <Text style={styles.topic}>Payment Details</Text>
           </View>
           <View style={styles.contentContainer}>
-            <View style={styles.cardTypeContainer}>
-              <Text style={styles.fieldHeader}>Card Type</Text>
-            </View>
             <View>
               <Text style={styles.fieldHeader}>Card Number</Text>
               <TextInput
                 placeholder="Card Number"
                 style={styles.cardNumberInput}
+                keyboardType={"numeric"}
+                maxLength={8}
+                onChangeText={(value) => setCardNumber(value)}
               />
             </View>
             <View style={styles.expiryContainer}>
@@ -50,6 +75,7 @@ const AddCardModal = ({ isOpen, onClose }) => {
                   style={styles.expiryDate}
                   keyboardType={"numeric"}
                   maxLength={2}
+                  onChangeText={(value) => setExpiryMonth(value)}
                 />
               </View>
               <View>
@@ -59,6 +85,7 @@ const AddCardModal = ({ isOpen, onClose }) => {
                   style={styles.expiryDate}
                   keyboardType={"numeric"}
                   maxLength={4}
+                  onChangeText={(value) => setExpiryYear(value)}
                 />
               </View>
             </View>
@@ -73,6 +100,7 @@ const AddCardModal = ({ isOpen, onClose }) => {
                 style={styles.cvn}
                 keyboardType={"numeric"}
                 maxLength={4}
+                onChangeText={(value) => setCVN(value)}
               />
             </View>
           </View>
@@ -81,7 +109,7 @@ const AddCardModal = ({ isOpen, onClose }) => {
           <Pressable onPress={onClose} style={styles.cancelButton}>
             <Text style={styles.cancelText}>Cancel</Text>
           </Pressable>
-          <Pressable style={styles.submitButton}>
+          <Pressable onPress={saveWallet} style={styles.submitButton}>
             <Text style={styles.submitText}>Submit</Text>
           </Pressable>
         </View>
