@@ -1,8 +1,11 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View, Dimensions } from "react-native";
 import React from "react";
 import { Fontisto } from "@expo/vector-icons";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { FontAwesome5 } from "@expo/vector-icons";
+import { colors } from "../globals/style";
+
+const windowWidth = Dimensions.get("window").width;
 
 const HomeHeadNav = ({ navigation }) => {
   return (
@@ -16,14 +19,14 @@ const HomeHeadNav = ({ navigation }) => {
       <View style={styles.containerin}>
         <MaterialCommunityIcons
           name="dog"
-          size={26}
+          size={30}
           color="black"
           style={styles.myicon}
         />
         <Text style={styles.mytext}>Pectona</Text>
         <MaterialCommunityIcons
           name="dog"
-          size={26}
+          size={30}
           color="black"
           style={styles.myicon}
         />
@@ -35,7 +38,7 @@ const HomeHeadNav = ({ navigation }) => {
       >
         <FontAwesome5
           name="user-circle"
-          size={26}
+          size={30}
           color="black"
           style={styles.myicon}
         />
@@ -49,14 +52,14 @@ export default HomeHeadNav;
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
-    width: "100%",
+    width: windowWidth,
     justifyContent: "space-between",
-    padding: 10,
+    padding: 15,
     alignItems: "center",
-    backgroundColor: '#fff',
+    borderBottomColor: colors.mtg,
+    borderBottomWidth: 0.5,
+    backgroundColor: "#fff",
     elevation: 20,
-    borderBottomLeftRadius: 20,
-    borderBottomRightRadius: 20,
   },
   containerin: {
     flexDirection: "row",
@@ -66,7 +69,7 @@ const styles = StyleSheet.create({
     color: "#694fad",
   },
   mytext: {
-    color: '#694fad',
+    color: "#694fad",
     fontSize: 24,
   },
 });
